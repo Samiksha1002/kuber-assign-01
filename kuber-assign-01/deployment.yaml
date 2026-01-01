@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-flask-deployment-blue  
+spec:
+  replicas: 3
+  selector:
+    matchLabels: 
+      app : python-flask
+      version: blue
+  template:
+    metadata: 
+      labels: 
+       app : python-flask
+       version: blue
+    spec:
+      containers:
+      -  name: python-flask-containers
+         image: python-flask-image:blue
+        
+         ports:
+         - containerPort: 5000
+         envFrom:
+          - configMapRef:
+             name: python-flask-config
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-flask-deployment-green 
+spec:
+  replicas: 3
+  selector:
+    matchLabels: 
+      app : python-flask
+      version: green
+  template:
+    metadata: 
+      labels: 
+       app : python-flask
+       version: green
+    spec:
+      containers:
+      -  name: python-flask-containers
+         image: python-flask-image:green
+        
+         ports:
+         - containerPort: 5000
+         envFrom:
+          - configMapRef:
+             name: python-flask-config
+
+
